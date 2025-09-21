@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Starter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>🚀 Career Starter</h1>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#" class="nav-link" onclick="showPage('dashboard')">Dashboard</a>
+                <a href="#" class="nav-link" onclick="showPage('careers')">Careers</a>
+                <a href="#" class="nav-link" onclick="showPage('jobs')">Jobs</a>
+                <button class="btn-logout" id="logoutBtn" onclick="logout()" style="display: none;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Authentication Page -->
+        <div id="authPage" class="page active">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Welcome to Career Starter</h2>
+                        <p>Start your career journey today</p>
+                    </div>
+                    
+                    <div class="auth-tabs">
+                        <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                        <button class="tab-btn" onclick="switchTab('register')">Register</button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form active">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                    
+                    <!-- Register Form -->
+                    <form id="registerForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="registerEmail">Email</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">Password</label>
+                            <input type="password" id="registerPassword" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h2>Dashboard</h2>
+                    <p>Manage your profile and get career recommendations</p>
+                </div>
+                
+                <div class="dashboard-content">
+                    <!-- Profile Section -->
+                    <div class="profile-section">
+                        <h3>Your Profile</h3>
+                        
+                        <!-- Profile Display -->
+                        <div id="profileDisplay" class="profile-display" style="display: none;">
+                            <h4>Profile Information</h4>
+                            <div class="profile-info">
+                                <div class="profile-item">
+                                    <strong>Name:</strong>
+                                    <span id="displayName">-</span>
+                                </div>
+                                <div class="profile-item">
+                                    <strong>Experience:</strong>
+                                    <span id="displayExperience">-</span>
+                                </div>
+                                <div class="profile-item">
+                                    <strong>Skills:</strong>
+                                    <div class="profile-skills" id="displaySkills"></div>
+                                </div>
+                                <div class="profile-item">
+                                    <strong>Interests:</strong>
+                                    <span id="displayInterests">-</span>
+                                </div>
+                            </div>
+                            <button class="edit-profile-btn" onclick="toggleProfileEdit()">Edit Profile</button>
+                        </div>
+                        
+                        <!-- Profile Form -->
+                        <form id="profileForm" class="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="profileName">Full Name</label>
+                                    <input type="text" id="profileName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="experienceLevel">Experience Level</label>
+                                    <select id="experienceLevel" required>
+                                        <option value="">Select Level</option>
+                                        <option value="Beginner">Beginner (0-1 years)</option>
+                                        <option value="Intermediate">Intermediate (2-5 years)</option>
+                                        <option value="Advanced">Advanced (5+ years)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="skills">Skills (comma-separated)</label>
+                                <input type="text" id="skills" placeholder="e.g., Python, JavaScript, SQL">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="interests">Career Interests (comma-separated)</label>
+                                <input type="text" id="interests" placeholder="e.g., Software Development, Data Science">
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">Save Profile</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Recommendations Section -->
+                    <div class="recommendations-section">
+                        <h3>Career Recommendations</h3>
+                        
+                        <!-- Progress Summary -->
+                        <div id="progressSummary" class="progress-summary" style="display: none;">
+                            <h4>Your Progress</h4>
+                            <div class="progress-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number" id="totalSkills">0</span>
+                                    <span class="stat-label">Skills Added</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="avgMatch">0%</span>
+                                    <span class="stat-label">Avg Match</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number" id="careersViewed">0</span>
+                                    <span class="stat-label">Careers Viewed</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="recommendationsContainer" class="recommendations-grid">
+                            <!-- Recommendations will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Careers Page -->
+        <div id="careersPage" class="page">
+            <div class="careers-container">
+                <div class="careers-header">
+                    <h2>Explore Careers</h2>
+                    <p>Discover different career paths and their requirements</p>
+                </div>
+                
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <label for="roleFilter">Filter by Role:</label>
+                        <select id="roleFilter" onchange="filterCareers()">
+                            <option value="">All Roles</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="skillFilter">Filter by Skill:</label>
+                        <select id="skillFilter" onchange="filterCareers()">
+                            <option value="">All Skills</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="careersGrid" class="careers-grid">
+                    <!-- Career cards will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Jobs Page -->
+        <div id="jobsPage" class="page">
+            <div class="jobs-container">
+                <div class="jobs-header">
+                    <h2>Job Opportunities</h2>
+                    <p>Find your next career opportunity</p>
+                </div>
+                
+                <div id="jobsGrid" class="jobs-grid">
+                    <!-- Job cards will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
